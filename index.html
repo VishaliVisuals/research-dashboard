@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI x Emotional Design — Command Center</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body data-theme="dark" data-mode="owner">
+
+  <!-- Ambient Neon Background -->
+  <div class="ambient-bg">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+  </div>
+
+  <div id="app-shell">
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar">
+      <div class="brand">
+        <h1>Emotional Design</h1>
+        <p>Research Command Center</p>
+      </div>
+      <nav id="nav-menu">
+        <a class="nav-item active" data-target="overview">
+          <i class="fa-solid fa-house"></i> Overview
+        </a>
+        <a class="nav-item" data-target="library">
+          <i class="fa-solid fa-book"></i> Reading Library
+        </a>
+        <a class="nav-item" data-target="weekly">
+          <i class="fa-solid fa-calendar-week"></i> Weekly Plan
+        </a>
+        <a class="nav-item" data-target="prompts">
+          <i class="fa-solid fa-terminal"></i> Prompt Log
+        </a>
+        <a class="nav-item" data-target="experiments">
+          <i class="fa-solid fa-flask"></i> Experiment Log
+        </a>
+        <a class="nav-item" data-target="links">
+          <i class="fa-solid fa-link"></i> Quick Links
+        </a>
+        <a class="nav-item" data-target="announcements">
+          <i class="fa-solid fa-bullhorn"></i> Announcements
+        </a>
+        <a class="nav-item" data-target="results">
+          <i class="fa-solid fa-chart-line"></i> Results & Case Study
+        </a>
+        <a class="nav-item" data-target="music">
+          <i class="fa-solid fa-music"></i> Music Showcase
+        </a>
+        <a class="nav-item" data-target="timeline">
+          <i class="fa-solid fa-timeline"></i> Timeline
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Topbar -->
+    <header id="topbar">
+      <div class="search-container">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="global-search" placeholder="Search across all logs, links, library...">
+      </div>
+      <div class="topbar-actions">
+        <span class="last-saved" id="save-status">Last saved: Just now</span>
+        <div class="mode-switcher">
+          <select id="mode-select">
+            <option value="owner">Owner Mode</option>
+            <option value="class">Class Mode</option>
+            <option value="public">Public Mode</option>
+          </select>
+        </div>
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="icon-btn" id="data-export" title="Export JSON">
+          <i class="fa-solid fa-download"></i>
+        </button>
+        <button class="icon-btn" id="data-import" title="Import JSON">
+          <i class="fa-solid fa-upload"></i>
+        </button>
+        <button class="icon-btn requires-owner btn-danger" id="data-reset" title="Reset Factory Data"
+          style="color:var(--text-muted); border:none; background:transparent;">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <!-- Sections will be injected here via JS based on templates -->
+
+      <!-- Section: Overview -->
+      <section id="sec-overview" class="section-container active">
+        <div class="section-header">
+          <h2 class="section-title">Project Overview</h2>
+          <button class="btn btn-primary requires-owner" id="btn-publish-overview"><i class="fa-solid fa-globe"></i>
+            Publish to Public</button>
+        </div>
+        <div class="grid-2" id="overview-content">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Section: Reading Library -->
+      <section id="sec-library" class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Reading Library</h2>
+          <button class="btn btn-primary requires-owner" id="btn-add-reading"><i class="fa-solid fa-plus"></i> Add
+            Link/Paper</button>
+        </div>
+        <div class="filters">
+          <!-- Tag chips injected here -->
+        </div>
+        <div class="grid-3" id="library-content">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Section: Weekly Plan -->
+      <section id="sec-weekly" class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Weekly Plan</h2>
+          <div class="view-toggles requires-owner">
+            <button class="btn btn-secondary" onclick="app.setWeeklyView('kanban')">Kanban</button>
+            <button class="btn btn-secondary" onclick="app.setWeeklyView('grid')">Grid</button>
+            <button class="btn btn-secondary" onclick="app.setWeeklyView('list')">List</button>
+            <button class="btn btn-primary" id="btn-add-task"><i class="fa-solid fa-plus"></i> Add Task</button>
+          </div>
+        </div>
+        <div id="weekly-content" class="weekly-container">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Section: Prompt Log -->
+      <section id="sec-prompts" class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Prompt Engineering Log</h2>
+          <button class="btn btn-primary requires-owner" id="btn-add-prompt"><i class="fa-solid fa-plus"></i> Log
+            Prompt</button>
+        </div>
+        <div class="grid-2" id="prompts-content"></div>
+      </section>
+
+      <!-- Section: Experiment Log -->
+      <section id="sec-experiments" class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Experiment Log</h2>
+          <button class="btn btn-primary requires-owner" id="btn-add-experiment"><i class="fa-solid fa-plus"></i> Add
+            Experiment</button>
+        </div>
+        <div class="grid-2" id="experiments-content"></div>
+      </section>
+
+      <!-- Section: Links -->
+      <section id="sec-links" class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Quick Links</h2>
+          <button class="btn btn-primary requires-owner" id="btn-add-link"><i class="fa-solid fa-plus"></i> Add
+            Link</button>
+        </div>
+        <div class="grid-3" id="links-content"></div>
+      </section>
+
+      <!-- Section: Announcements -->
+      <section id="sec-announcements" class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Announcements</h2>
+          <button class="btn btn-primary requires-owner" id="btn-add-announcement"><i class="fa-solid fa-plus"></i> New
+            Announcement</button>
+        </div>
+        <div id="announcements-content" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </section>
+
+      <!-- Section: Results & Case Study -->
+      <section id="sec-results" class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Results & Case Study</h2>
+          <div style="display:flex; gap:12px;">
+            <button class="btn btn-primary requires-owner" id="btn-add-result"><i class="fa-solid fa-plus"></i> Add
+              Result</button>
+            <button class="btn btn-secondary requires-owner" id="btn-add-comparison-graph"><i
+                class="fa-solid fa-chart-bar"></i> Add Comparison</button>
+          </div>
+        </div>
+        <div id="results-content" class="grid-2"></div>
+      </section>
+
+      <!-- Section: Music Showcase -->
+      <section id="sec-music" class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Music & Media Showcase</h2>
+          <button class="btn btn-primary requires-owner" id="btn-add-music"><i class="fa-solid fa-plus"></i> Add
+            Track</button>
+        </div>
+        <div class="grid-2" id="music-content"></div>
+      </section>
+
+      <!-- Section: Timeline -->
+      <section id="sec-timeline" class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Project Timeline</h2>
+          <button class="btn btn-primary requires-owner" id="btn-add-timeline"><i class="fa-solid fa-plus"></i> Add
+            Timeline Entry</button>
+        </div>
+        <div id="timeline-content"
+          style="position:relative; margin-top:40px; border-left: 2px solid var(--glass-border); padding-left:24px;">
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Global Modal System -->
+  <div class="modal-overlay" id="global-modal">
+    <div class="modal-content glass-panel" id="modal-container">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button class="icon-btn" onclick="app.closeModal()"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Injected Form or Content -->
+      </div>
+      <div class="modal-footer" id="modal-footer">
+        <!-- Injected Buttons -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Templates -->
+  <template id="tpl-generic-card">
+    <div class="card glass-panel">
+      <!-- Dynamic content structure inside JS -->
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
